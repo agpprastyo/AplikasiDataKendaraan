@@ -1,0 +1,51 @@
+## Build results
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+
+## Visual Studio / JetBrains Rider
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.sln.iml
+riderModule.iml
+/_ReSharper.Caches/
+
+## NuGet
+.nuget/
+packages/
+*.nupkg
+*.snupkg
+
+## Database (SQLite)
+*.db
+*.db-shm
+*.db-wal
+
+## Environment & Logs
+.env
+.env.local
+*.log
+
+## OS
+.DS_Store
+Thumbs.db
+
+## Temporary files
+*.tmp
+*.bak
+*~
+.swp
+
+## Test Results
+TestResults/
+coverage/

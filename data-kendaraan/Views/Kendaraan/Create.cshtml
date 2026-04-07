@@ -1,0 +1,68 @@
+@model data_kendaraan.Models.Kendaraan
+
+@{
+    ViewData["Title"] = "Tambah Kendaraan";
+}
+
+<h2>Tambah Kendaraan</h2>
+<hr />
+
+<form asp-action="Create" method="post" class="row g-3">
+    @Html.AntiForgeryToken()
+
+    <div class="col-md-6">
+        <label asp-for="NomorRegistrasi" class="form-label"></label>
+        <input asp-for="NomorRegistrasi" class="form-control" />
+        <span asp-validation-for="NomorRegistrasi" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="NamaPemilik" class="form-label"></label>
+        <input asp-for="NamaPemilik" class="form-control" />
+        <span asp-validation-for="NamaPemilik" class="text-danger"></span>
+    </div>
+
+    <div class="col-12">
+        <label asp-for="Alamat" class="form-label"></label>
+        <textarea asp-for="Alamat" class="form-control"></textarea>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="MerkKendaraan" class="form-label"></label>
+        <input asp-for="MerkKendaraan" class="form-control" />
+    </div>
+
+    <div class="col-md-3">
+        <label asp-for="TahunPembuatan" class="form-label"></label>
+        <input asp-for="TahunPembuatan" class="form-control" />
+        <span asp-validation-for="TahunPembuatan" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-3">
+        <label asp-for="KapasitasSilinder" class="form-label"></label>
+        <input asp-for="KapasitasSilinder" class="form-control" />
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="WarnaKendaraan" class="form-label"></label>
+        <select asp-for="WarnaKendaraan" class="form-select" asp-items="@(new SelectList(Kendaraan.WarnaKendaraanOptions))">
+            <option value="">-- Pilih --</option>
+        </select>
+        <span asp-validation-for="WarnaKendaraan" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="BahanBakar" class="form-label"></label>
+        <input asp-for="BahanBakar" class="form-control" />
+    </div>
+
+    <div class="col-12 d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Simpan</button>
+        <a asp-action="Index" class="btn btn-secondary">Kembali</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+

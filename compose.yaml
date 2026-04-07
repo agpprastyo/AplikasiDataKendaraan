@@ -1,0 +1,7 @@
+﻿services:
+  data-kendaraan:
+    image: data-kendaraan
+    build:
+      context: .
+      dockerfile: data-kendaraan/Dockerfile
+

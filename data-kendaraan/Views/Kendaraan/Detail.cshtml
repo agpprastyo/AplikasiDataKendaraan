@@ -1,0 +1,56 @@
+@model data_kendaraan.Models.Kendaraan
+
+@{
+    ViewData["Title"] = "Detail Kendaraan";
+}
+
+<h2>Detail Kendaraan</h2>
+<hr />
+
+<div class="row g-3">
+    <div class="col-md-6">
+        <label class="form-label fw-bold">Nomor Registrasi</label>
+        <div class="form-control">@Model.NomorRegistrasi</div>
+    </div>
+
+    <div class="col-md-6">
+        <label class="form-label fw-bold">Nama Pemilik</label>
+        <div class="form-control">@Model.NamaPemilik</div>
+    </div>
+
+    <div class="col-12">
+        <label class="form-label fw-bold">Alamat</label>
+        <div class="form-control">@Model.Alamat</div>
+    </div>
+
+    <div class="col-md-6">
+        <label class="form-label fw-bold">Merk Kendaraan</label>
+        <div class="form-control">@Model.MerkKendaraan</div>
+    </div>
+
+    <div class="col-md-3">
+        <label class="form-label fw-bold">Tahun Pembuatan</label>
+        <div class="form-control">@Model.TahunPembuatan</div>
+    </div>
+
+    <div class="col-md-3">
+        <label class="form-label fw-bold">Kapasitas Silinder</label>
+        <div class="form-control">@Model.KapasitasSilinder</div>
+    </div>
+
+    <div class="col-md-6">
+        <label class="form-label fw-bold">Warna Kendaraan</label>
+        <div class="form-control">@Model.WarnaKendaraan</div>
+    </div>
+
+    <div class="col-md-6">
+        <label class="form-label fw-bold">Bahan Bakar</label>
+        <div class="form-control">@Model.BahanBakar</div>
+    </div>
+
+    <div class="col-12 d-flex gap-2">
+        <a asp-action="Edit" asp-route-id="@Model.NomorRegistrasi" class="btn btn-warning">Edit</a>
+        <a asp-action="Index" class="btn btn-secondary">Kembali</a>
+    </div>
+</div>
+

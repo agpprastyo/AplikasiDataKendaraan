@@ -1,0 +1,130 @@
+@model IEnumerable<data_kendaraan.Models.Kendaraan>
+
+@{
+    ViewData["Title"] = "Data Kendaraan";
+    var searchNoReg = ViewData["SearchNoReg"]?.ToString();
+    var searchNama = ViewData["SearchNama"]?.ToString();
+    var hasFilter = !string.IsNullOrWhiteSpace(searchNoReg) || !string.IsNullOrWhiteSpace(searchNama);
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0">Data Kendaraan</h2>
+    <a class="btn btn-primary" asp-action="Create">Tambah Data</a>
+</div>
+
+<form method="get" class="row g-2 mb-3" id="searchForm">
+    <div class="col-md-4">
+        <div class="input-group">
+            <span class="input-group-text" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.867-3.834zm-5.242.656a5 5 0 1 1 0-10 5 5 0 0 1 0 10z"/>
+                </svg>
+            </span>
+            <input class="form-control search-input" type="text" name="searchNoReg" value="@searchNoReg" placeholder="Cari nomor registrasi" autocomplete="off" />
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="input-group">
+            <span class="input-group-text" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.867-3.834zm-5.242.656a5 5 0 1 1 0-10 5 5 0 0 1 0 10z"/>
+                </svg>
+            </span>
+            <input class="form-control search-input" type="text" name="searchNama" value="@searchNama" placeholder="Cari nama pemilik" autocomplete="off" />
+        </div>
+    </div>
+    <div class="col-md-4 d-flex gap-2">
+        <button class="btn btn-outline-primary" type="submit">Cari</button>
+        <a class="btn btn-outline-secondary" asp-action="Index">Reset</a>
+    </div>
+</form>
+
+<div class="table-responsive">
+    <table class="table table-bordered table-striped align-middle">
+        <thead>
+        <tr>
+            <th>No. Registrasi</th>
+            <th>Nama Pemilik</th>
+            <th>Merk</th>
+            <th>Tahun</th>
+            <th style="width: 220px;">Aksi</th>
+        </tr>
+        </thead>
+        <tbody>
+        @if (!Model.Any())
+        {
+            <tr>
+                <td colspan="5" class="text-center">
+                    @(hasFilter ? "Data tidak ditemukan untuk kata kunci pencarian." : "Belum ada data kendaraan.")
+                </td>
+            </tr>
+        }
+        else
+        {
+            foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.NomorRegistrasi</td>
+                    <td>@item.NamaPemilik</td>
+                    <td>@item.MerkKendaraan</td>
+                    <td>@item.TahunPembuatan</td>
+                    <td class="d-flex gap-2 flex-wrap">
+                        <a class="btn btn-sm btn-info" asp-action="Detail" asp-route-id="@item.NomorRegistrasi">Detail</a>
+                        <a class="btn btn-sm btn-warning" asp-action="Edit" asp-route-id="@item.NomorRegistrasi">Edit</a>
+                        <button type="button"
+                                class="btn btn-sm btn-danger btn-delete"
+                                data-id="@item.NomorRegistrasi">
+                            Delete
+                        </button>
+                    </td>
+                </tr>
+            }
+        }
+        </tbody>
+    </table>
+</div>
+
+<div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content shadow">
+            <div class="modal-header">
+                <h5 class="modal-title" id="deleteModalLabel">Konfirmasi Hapus</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-center">
+                <p class="mb-0" id="deleteMessage">Anda yakin menghapus data ini?</p>
+            </div>
+            <div class="modal-footer justify-content-center">
+                <form id="deleteForm" asp-action="Delete" method="post" class="d-inline">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="id" id="deleteIdHidden" />
+                    <button type="submit" class="btn btn-primary px-4">OK</button>
+                </form>
+                <button type="button" class="btn btn-secondary px-4" data-bs-dismiss="modal">Batal</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(function () {
+            var debounceTimer;
+            $('.search-input').on('input', function () {
+                clearTimeout(debounceTimer);
+                debounceTimer = setTimeout(function () {
+                    $('#searchForm').trigger('submit');
+                }, 350);
+            });
+
+            $('.btn-delete').on('click', function () {
+                var nopol = $(this).data('id');
+                $('#deleteMessage').text('Anda yakin menghapus data ' + nopol + ' ?');
+                $('#deleteIdHidden').val(nopol);
+
+                var modal = new bootstrap.Modal(document.getElementById('deleteModal'));
+                modal.show();
+            });
+        });
+    </script>
+}
